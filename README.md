@@ -1,3 +1,7 @@
+<!-- kg-portfolio-cover-v2 -->
+<p align="center"><a href="https://kgasil.github.io/portfolio/cases.html#webhooks"><img src="assets/portfolio-cover-v2.svg" width="900" alt="Integração de processos — Process integration"></a></p>
+<p align="center"><a href="https://kgasil.github.io/portfolio/cases.html#webhooks">Estudo de caso / Case study</a> · <a href="https://kgasil.github.io/portfolio/lab.html#workflow">Demo ilustrativa / Illustrative demo</a> · <a href="https://github.com/Kgasil">Perfil / Profile</a></p>
+
 # Automação de Fluxos de Backoffice e Webhooks (n8n / Make)
 
 <!-- kg-personal-portfolio-v1 -->
