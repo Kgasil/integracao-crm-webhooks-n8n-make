@@ -20,6 +20,12 @@ Projeto demonstrativo voltado à **automação de processos operacionais, integr
 
 Quando solicitações internas ou cadastros chegam por múltiplos canais sem padronização, equipes de backoffice perdem tempo copiando informações manualmente, priorizando tarefas no escuro ou deixando registros incompletos passarem despercebidos.
 
+## Demonstração n8n — candidato em formato nativo
+
+Novo arquivo [workflow_n8n_demo.json](workflow_n8n_demo.json): Manual Trigger → dados fictícios → validação e roteamento. Inativo, sem credenciais, webhook público, persistência ou chamadas externas. A lógica valida campos, normaliza valores, separa prioridade e rejeita duplicatas no lote. 5/5 cenários sintéticos passaram em V8; teste reproduzível: `node --test test_workflow.cjs`. Importação e execução no n8n ainda não verificadas. O fluxo conceitual original continua abaixo; integração real e persistência exigem autenticação e testes próprios.
+
+English: Native-format inactive n8n candidate with manual trigger, synthetic fixtures and validation/routing. Five fixture outcomes checked in V8; actual n8n import/execution pending. No live webhook or external side effects.
+
 ## Fluxo proposto
 
 O arquivo `workflow_backoffice_webhook.json` documenta um fluxo modular aplicável a plataformas como **n8n** e **Make**:
