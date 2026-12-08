@@ -1,0 +1,71 @@
+{
+  "name": "Backoffice - triagem sintetica local",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d8c23f99-70bb-4aa8-9b11-000000000001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\"id\":\"DEMO-001\",\"tipo\":\" cadastro \",\"prioridade\":\" alta \",\"descricao\":\"  Atualizar  cadastro \"},{\"id\":\"DEMO-002\",\"tipo\":\"Suporte\",\"prioridade\":\"Normal\",\"descricao\":\"Validar solicitação\"},{\"id\":\"\",\"tipo\":\"Cadastro\",\"prioridade\":\"Alta\",\"descricao\":\"Invalido\"},{\"id\":\"DEMO-001\",\"tipo\":\"Cadastro\",\"prioridade\":\"Alta\",\"descricao\":\"Repetido\"},{\"id\":\"DEMO-003\",\"tipo\":\"Suporte\",\"prioridade\":\"invalida\",\"descricao\":\"Invalido\"}].map(json => ({json}));"
+      },
+      "id": "d8c23f99-70bb-4aa8-9b11-000000000002",
+      "name": "Dados ficticios",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const seen = new Set();\nconst norm = x => typeof x === 'string' ? x.trim().replace(/\\s+/g,' ') : '';\nreturn $input.all().map((item, index) => {\n  const r = item.json || {};\n  const id = norm(r.id).toUpperCase();\n  const tipo = norm(r.tipo);\n  const prioridade = norm(r.prioridade).toLowerCase();\n  const descricao = norm(r.descricao);\n  let erro = null;\n  if (!id || !tipo || !descricao) erro = 'campos obrigatorios';\n  else if (!['alta','normal','baixa'].includes(prioridade)) erro = 'prioridade invalida';\n  else if (seen.has(id)) erro = 'duplicado no lote';\n  if (erro) return {json:{id,status:'Rejeitado',erro},pairedItem:{item:index}};\n  seen.add(id);\n  return {json:{id,tipo,prioridade,descricao,status:'Pendente',fila:prioridade==='alta'?'Prioritaria':'Padrao'},pairedItem:{item:index}};\n});"
+      },
+      "id": "d8c23f99-70bb-4aa8-9b11-000000000003",
+      "name": "Validar e rotear",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Dados ficticios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dados ficticios": {
+      "main": [
+        [
+          {
+            "node": "Validar e rotear",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
